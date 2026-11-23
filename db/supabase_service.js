@@ -192,6 +192,9 @@ module.exports = {
         let variant = null;
         if (oi.variant_id && String(oi.variant_id) !== 'null' && String(oi.variant_id) !== 'undefined') {
           variant = variants.find(v => String(v.id) === String(oi.variant_id));
+          if (!variant) {
+            throw new Error(`Variant "${oi.variant_id}" does not belong to "${item.name}".`);
+          }
         }
         if (!variant && (oi.variant_name || oi.variant_name_snapshot)) {
           const reqVName = String(oi.variant_name || oi.variant_name_snapshot).trim().toLowerCase();
@@ -421,6 +424,9 @@ module.exports = {
           let variant = null;
           if (oi.variant_id && String(oi.variant_id) !== 'null' && String(oi.variant_id) !== 'undefined') {
             variant = variants.find(v => String(v.id) === String(oi.variant_id));
+            if (!variant) {
+              throw new Error(`Variant "${oi.variant_id}" does not belong to "${item.name}".`);
+            }
           }
           if (!variant && (oi.variant_name || oi.variant_name_snapshot)) {
             const reqVName = String(oi.variant_name || oi.variant_name_snapshot).trim().toLowerCase();
